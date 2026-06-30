@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "flowmark"
+version = "0.1.0"
+description = "Lightweight intent markers and graph extraction tools for executable code."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Flowmark contributors" },
+]
+keywords = ["flow", "intent", "mermaid", "documentation", "static-analysis", "godot"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.urls]
+Homepage = "https://github.com/bescka/flowmark"
+Repository = "https://github.com/bescka/flowmark"
+Issues = "https://github.com/bescka/flowmark/issues"
+
+[project.scripts]
+flowmark = "flowmark.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/flowmark"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

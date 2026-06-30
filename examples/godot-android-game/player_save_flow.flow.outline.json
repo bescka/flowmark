@@ -1,0 +1,73 @@
+{
+  "flows": [
+    {
+      "id": "start_android_session",
+      "kind": "flow",
+      "label": "start Android game session",
+      "target": "start_android_session",
+      "level": "core",
+      "tags": [
+        "gameplay"
+      ],
+      "location": {
+        "path": "examples/godot-android-game/player_save_flow.gd",
+        "line": 18,
+        "column": 1,
+        "end_line": 18,
+        "end_column": 28
+      },
+      "children": [
+        {
+          "id": "load_player_save",
+          "kind": "step",
+          "label": "loads player save",
+          "target": "load_player_save",
+          "level": "support",
+          "tags": [
+            "persistence"
+          ],
+          "location": {
+            "path": "examples/godot-android-game/player_save_flow.gd",
+            "line": 20,
+            "column": 13,
+            "end_line": 20,
+            "end_column": 146
+          },
+          "yes_terminal": null
+        },
+        {
+          "id": "has_no_saved_game",
+          "kind": "branch",
+          "label": "has no saved game",
+          "target": null,
+          "level": "core",
+          "tags": [],
+          "location": {
+            "path": "examples/godot-android-game/player_save_flow.gd",
+            "line": 22,
+            "column": 5,
+            "end_line": 22,
+            "end_column": 77
+          },
+          "yes_terminal": "returns"
+        },
+        {
+          "id": "restore_player_state",
+          "kind": "step",
+          "label": "restores player state",
+          "target": "restore_player_state",
+          "level": "core",
+          "tags": [],
+          "location": {
+            "path": "examples/godot-android-game/player_save_flow.gd",
+            "line": 25,
+            "column": 9,
+            "end_line": 25,
+            "end_column": 123
+          },
+          "yes_terminal": null
+        }
+      ]
+    }
+  ]
+}
